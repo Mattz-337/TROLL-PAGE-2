@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Click The Button</title>
+<style>
+  body{display:flex;min-height:100vh;align-items:center;justify-content:center;font-family:system-ui;background:#121212;color:#fff}
+  #btn{padding:18px 26px;border-radius:10px;background:#ff6b6b;border:none;cursor:pointer;position:absolute}
+</style>
+</head>
+<body>
+<button id="btn">Click me!</button>
+<script>
+const btn=document.getElementById('btn');
+function rand(max){return Math.floor(Math.random()*max)}
+document.body.onmousemove = e => {
+  const dx = Math.abs(e.clientX - btn.offsetLeft - btn.offsetWidth/2);
+  const dy = Math.abs(e.clientY - btn.offsetTop - btn.offsetHeight/2);
+  const dist = Math.hypot(dx,dy);
+  if(dist < 150){
+    btn.style.left = Math.min(window.innerWidth-120, Math.max(20, rand(window.innerWidth-140))) + 'px';
+    btn.style.top = Math.min(window.innerHeight-60, Math.max(20, rand(window.innerHeight-120))) + 'px';
+  }
+};
+btn.onclick = () => alert("You got me! Nice try.");
+</script>
+</body>
+</html>
